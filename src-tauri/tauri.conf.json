@@ -1,6 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "whatRust",
+  "productName": "WhatsApp",
+  "mainBinaryName": "WhatsApp",
   "version": "0.7.1",
   "identifier": "com.karem.whatrust",
   "build": {
@@ -63,7 +64,7 @@
           "PortugueseBR"
         ],
         "installMode": "currentUser",
-        "startMenuFolder": "whatRust",
+        "startMenuFolder": "WhatsApp",
         "template": "windows/installer.nsi"
       }
     }

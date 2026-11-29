@@ -161,7 +161,7 @@ pub fn initialize(app: &AppHandle, hidden: bool) -> tauri::Result<Window> {
     }
     let icon = crate::appicon::current(app);
     let w = WindowBuilder::new(app, "main")
-        .title("whatRust")
+        .title("WhatsApp")
         .background_color(tauri::utils::config::Color(22, 23, 23, 255))
         .inner_size(1100., 800.)
         .min_inner_size(560., 480.)
@@ -309,7 +309,7 @@ fn install_menu(app: &AppHandle, w: &Window) -> tauri::Result<()> {
     let accounts = MenuItemBuilder::with_id("app.accounts", tr("Contas"))
         .accelerator("Ctrl+Shift+A")
         .build(app)?;
-    let settings = MenuItemBuilder::with_id("app.settings", tr("Configurações do whatRust"))
+    let settings = MenuItemBuilder::with_id("app.settings", tr("Configurações do WhatsApp"))
         .accelerator("Ctrl+,")
         .build(app)?;
     let back = MenuItemBuilder::with_id("app.back", tr("Voltar ao WhatsApp")).build(app)?;
@@ -318,8 +318,8 @@ fn install_menu(app: &AppHandle, w: &Window) -> tauri::Result<()> {
         MenuItemBuilder::with_id("app.privacy", tr("Desfoque de privacidade…")).build(app)?;
     let reload = MenuItemBuilder::with_id("app.reload", tr("Recarregar conta")).build(app)?;
     let lock = MenuItemBuilder::with_id("app.lock", tr("Bloquear")).build(app)?;
-    let quit = MenuItemBuilder::with_id("app.quit", tr("Sair do whatRust")).build(app)?;
-    let submenu = SubmenuBuilder::new(app, "whatRust")
+    let quit = MenuItemBuilder::with_id("app.quit", tr("Sair do WhatsApp")).build(app)?;
+    let submenu = SubmenuBuilder::new(app, "WhatsApp")
         .items(&[&accounts, &settings, &back, &privacy, &reload, &lock, &quit])
         .build()?;
     let menu = MenuBuilder::new(app).item(&submenu).build()?;
@@ -519,7 +519,11 @@ pub fn window_title(app: &AppHandle, label: &str) -> String {
         .filter(|a| Some(a.id.as_str()) != shown)
         .collect();
     others.sort_by_key(|a| a.order);
-    let mut title = format!("whatRust — {name}");
+    let mut title = if name == "WhatsApp" {
+        "WhatsApp".to_string()
+    } else {
+        format!("WhatsApp — {name}")
+    };
     for a in others {
         if let Some(n) = unread
             .get(&a.id)
@@ -732,7 +736,7 @@ pub fn detach(app: &AppHandle, id: &str) -> Result<(), String> {
     let parent_label = format!("detached-{id}");
     let icon = crate::appicon::for_account(app, id);
     let w = WindowBuilder::new(app, &parent_label)
-        .title(tr("whatRust — Conta destacada"))
+        .title(tr("WhatsApp — Conta destacada"))
         .background_color(tauri::utils::config::Color(22, 23, 23, 255))
         .inner_size(1000., 760.)
         .min_inner_size(560., 480.)

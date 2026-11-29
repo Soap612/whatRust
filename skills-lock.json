@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "vulnerability-scanner": {
+      "source": "sickn33/agentic-awesome-skills",
+      "commit": "ee8ccaad5d3e1ffc7b31dd236e54e0aadf0bba3b",
+      "sourceType": "github",
+      "skillPath": "skills/vulnerability-scanner/SKILL.md",
+      "computedHash": "17da52941a8750062db4a7e9ca6746fd38559a5af87fbe70e9ea896df8555f71"
+    }
+  }
+}

@@ -29,7 +29,7 @@ pub fn register(app: &AppHandle) {
     {
         let config = app.config();
         let aumid = &config.identifier;
-        let display = config.product_name.as_deref().unwrap_or("whatRust");
+        let display = config.product_name.as_deref().unwrap_or("WhatsApp");
         let icon = app
             .path()
             .app_local_data_dir()
